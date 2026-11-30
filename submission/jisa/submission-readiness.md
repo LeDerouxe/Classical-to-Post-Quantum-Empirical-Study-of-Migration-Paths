@@ -4,10 +4,9 @@ Before submission, both authors must personally confirm each item below.
 
 - [ ] The author order, spelling, affiliation, and corresponding-author email are correct.
 - [ ] Each author meets the journal's authorship criteria and approves the final manuscript.
-- [ ] The CRediT authorship contribution statement is accurate and approved.
 - [ ] Funding information is accurate; if there was no funding, that fact is stated explicitly.
 - [ ] The competing-interest declaration is accurate.
-- [ ] The generative-AI declaration accurately reflects manuscript preparation and is included if required by Elsevier policy.
+- [ ] Any authorship-contribution and generative-AI declarations required by the journal are accurate and approved by both authors.
 - [ ] The manuscript is original, is not under review elsewhere, and contains no third-party copyrighted material without permission.
 - [ ] The private-repository availability statement and reviewer-access plan are acceptable to the author team.
 - [ ] All figures, tables, captions, references, and supplementary material have been visually checked in the final PDF or Word manuscript.

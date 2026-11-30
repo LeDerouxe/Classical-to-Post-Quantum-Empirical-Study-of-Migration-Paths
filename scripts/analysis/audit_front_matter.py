@@ -50,18 +50,26 @@ def main() -> None:
         errors.append(f"English keyword count must be 5; observed {len(en_keyword_items)}")
     if len(fa_keyword_items) != 5:
         errors.append(f"Persian keyword count must be 5; observed {len(fa_keyword_items)}")
-    for fragment in ("0.834 ms", "0.989 ms", "1.436 ms", "1.312 ms", "36", "12", "3,000"):
+    for fragment in (
+        "smallest increase in median",
+        "ML-DSA",
+        "dual-capable profile",
+        "bounded to the pinned implementation",
+    ):
         if fragment not in en_body:
-            errors.append(f"English abstract misses audited result fragment: {fragment}")
+            errors.append(f"English abstract misses required qualitative-result element: {fragment}")
+    for fragment in ("0.834 ms", "0.989 ms", "1.436 ms", "1.312 ms", "3,000-observation", "36 successful"):
+        if fragment in en_body:
+            errors.append(f"English abstract contains a disallowed detailed numerical result: {fragment}")
 
     status = "PASS" if not errors else "FAIL"
     lines = [
         "# Front-Matter Audit", "",
-        f"**Status: {status}.** This audit checks the approved bilingual titles, English abstract length, citation-free abstracts, keyword counts, and selected audited result fragments.", "",
+        f"**Status: {status}.** This audit checks the approved bilingual titles, English abstract length, citation-free abstracts, keyword counts, and required qualitative-result elements.", "",
         "## Checks", "",
         f"- English abstract words: {english_words} (limit: 250).",
         f"- English keywords: {len(en_keyword_items)}; Persian keywords: {len(fa_keyword_items)}.",
-        "- Both abstracts contain no in-text citation keys.",
+        "- Both abstracts contain no in-text citation keys; the English abstract reports results qualitatively rather than with detailed result values.",
         "- Both titles match the approved wording.",
         "", "## Result", "",
     ]

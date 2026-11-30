@@ -8,29 +8,30 @@ Amirreza Rezaee^a,*, Peyman Neamatollahi^a
 
 ## Abstract
 
-Post-quantum migration in Transport Layer Security (TLS) 1.3 can change key
-establishment, authentication material, negotiation policy, and peer
-compatibility. This paper presents a controlled, reproducible case study of
-four native OpenSSL 3.5.9 configurations: an X25519/ECDSA P-256 baseline (S0),
-X25519MLKEM768/ECDSA P-256 (S2), X25519MLKEM768/ML-DSA-65 (S3), and an
-implementation-supported MLKEM768/ML-DSA-65 configuration (S4). The primary
-Ubuntu 26.04.1 experiment on an Intel Core i5-12450H retained 600 fresh TLS
-1.3 handshakes across five randomized batches. Median client-side handshake
-duration was 0.834 ms for S0, 0.989 ms for S2, 1.436 ms for S3, and 1.312 ms
-for S4; every non-classical case had a positive median contrast relative to S0
-in every batch. A separate 4-by-4 migration-profile matrix recorded 36
-successful and 12 no-common-group outcomes in 48 local native-OpenSSL attempts;
-the defined dual-capable profile bridged the other evaluated profiles. A
-separate Windows campaign on the same hardware reproduced the direction of all
-within-platform contrasts without pooling timings. Finally, a 3,000-observation
-namespace/veth/netem follow-up showed that, under fixed added RTT, the S3 and
-S4 contrasts were close to one additional RTT at 10, 50, and 100 ms, whereas
-S2 remained close to S0. These findings are bounded to the pinned
-implementation, hardware, local credentials, and controlled transport
-conditions. They do not establish Internet-scale interoperability, browser
-behavior, production performance, or causal network mechanisms. The
-accompanying raw artifacts, metadata, and analysis scripts make each reported
-result auditable.
+Post-quantum migration in Transport Layer Security (TLS) 1.3 changes more
+than a single cryptographic primitive: it can affect key establishment,
+authentication material, negotiation policy, and peer compatibility. Existing
+PQ-TLS evaluations have measured important performance dimensions, but the
+configuration effects of key establishment and authentication, migration-path
+compatibility, and controlled network sensitivity are often reported
+separately. This paper presents a controlled, reproducible case study of four
+native OpenSSL 3.5.9 configurations spanning a classical baseline, hybrid key
+establishment, post-quantum authentication, and an implementation-supported
+post-quantum configuration. The study combines a randomized Ubuntu campaign,
+a local compatibility matrix, a separately reported Windows validation on the
+same hardware, and fixed-delay network follow-ups. The hybrid
+key-establishment configuration exhibited the smallest increase in median
+fresh-handshake latency relative to the classical baseline, whereas the
+configurations using ML-DSA produced larger handshake communication footprints
+and higher latency. Under fixed added delay, the latter contrasts approached
+one additional round trip, while the hybrid-key-establishment contrast
+remained close to the baseline. The defined dual-capable profile completed
+verified local handshakes with each evaluated peer profile. These findings are
+bounded to the pinned implementation, hardware, local credentials, and
+controlled transport conditions; they do not establish Internet-scale
+interoperability, browser behavior, production performance, or causal network
+mechanisms. Raw artifacts, metadata, and analysis scripts are retained to make
+the reported evidence auditable.
 
 **Keywords—** Transport Layer Security; post-quantum cryptography; migration
 paths; performance evaluation; interoperability.
@@ -44,7 +45,7 @@ handshake are therefore a concrete migration surface for post-quantum
 cryptography (PQC). NIST has standardized ML-KEM for key encapsulation
 [2] and ML-DSA for digital signatures [3]. In parallel,
 RFC 10024 standardizes `X25519MLKEM768` as a hybrid TLS 1.3 key-establishment
-group combining X25519 ECDHE and ML-KEM-768 [4].
+group combining X25519 ECDHE and ML-KEM-768 [6].
 
 A TLS transition is consequently more than a substitution of one primitive.
 Key establishment, authentication material, certificate and trust handling,
@@ -54,15 +55,19 @@ two related but different questions: how a selected configuration behaves at a
 defined handshake boundary, and what changes and compatibility constraints
 characterize a path between configurations.
 
-Prior work has established the value of measuring PQ-TLS in context. Sikeridis
-*et al.* evaluated latency and throughput implications of post-quantum
-authentication in TLS 1.3 under realistic network conditions
-[5]. Sosnowski *et al.* jointly examined post-quantum
-key-agreement and signature choices, including end-to-end latency, transmitted
-volume, and constrained-network conditions [6]. Montenegro *et
-al.* provided an OpenSSL/OQS-based framework for comparing classical, hybrid,
-and post-quantum TLS configurations across controlled and scenario-based
-conditions [7]. The differing implementations and measurement
+Prior work has established the value of measuring PQ-TLS in context.
+Early prototype work demonstrated that post-quantum key exchange could be
+integrated into TLS [8].
+Sikeridis *et al.* evaluated latency and throughput implications of
+post-quantum authentication in TLS 1.3 under realistic network conditions
+[9]. Doring and Geitz empirically examined TLS-handshake
+performance with post-quantum cryptography [11], while
+Sosnowski *et al.* jointly examined post-quantum key-agreement and signature
+choices, including end-to-end latency, transmitted volume, and
+constrained-network conditions [12]. Montenegro *et al.* provided
+an OpenSSL/OQS-based framework for comparing classical, hybrid, and
+post-quantum TLS configurations across controlled and scenario-based
+conditions [13]. The differing implementations and measurement
 designs of these studies make direct comparison of absolute timings
 inappropriate.
 
@@ -119,31 +124,45 @@ authentication from the record-protection cipher suite [1]. This
 separation matters for migration experiments. Changing a negotiated
 key-establishment group and changing certificate or signature material are
 distinct interventions, even when both changes occur in one handshake.
+More generally, algorithm-agility guidance treats common algorithm support,
+transition mechanisms, and interoperability as distinct design concerns
+[5].
 
 FIPS 203 specifies ML-KEM, including the ML-KEM-512, ML-KEM-768, and
 ML-KEM-1024 parameter sets [2]. FIPS 204 specifies ML-DSA for
-digital-signature generation and verification [3]. For TLS 1.3,
-RFC 10024 standardizes `X25519MLKEM768` as a hybrid group combining X25519
-ECDHE and ML-KEM-768 [4]. The MLKEM768 case evaluated here is
-different: it is an implementation-supported configuration of the pinned
-native OpenSSL build and is not labelled a standardized hybrid group.
+digital-signature generation and verification [3]. NIST SP 800-227
+provides recommendations for the secure implementation and use of KEMs
+[4]. For TLS 1.3, RFC 10024 standardizes `X25519MLKEM768` as a
+hybrid group combining X25519 ECDHE and ML-KEM-768 [6]; RFC 9954
+describes a general construction for hybrid key exchange in TLS 1.3
+[7]. The MLKEM768 case evaluated here is different: it is an
+implementation-supported configuration of the pinned native OpenSSL build and
+is not labelled a standardized hybrid group.
 
 ### 2.2 Empirical PQ-TLS evaluation
 
 Empirical studies have examined different layers of the PQ-TLS problem.
 Sikeridis *et al.* evaluated post-quantum authentication in TLS 1.3, including
 its latency and throughput implications under realistic network conditions
-[5]. Their scope shows why authentication should be examined as a
-system-level configuration choice rather than reduced to a signature
-microbenchmark.
+[9]. Doring and Geitz examined TLS handshake performance with
+post-quantum cryptography [11]. Sosnowski *et al.* jointly
+examined post-quantum key-agreement and signature choices, including end-to-end
+latency, transmitted volume, and constrained-network conditions
+[12]. These studies show why authentication and key establishment
+should be examined as system-level configuration choices rather than reduced
+to isolated primitive microbenchmarks.
 
-Sosnowski *et al.* jointly examined post-quantum key-agreement and signature
-choices, including end-to-end latency, transmitted volume, and constrained
-network conditions [6]. Montenegro *et al.* presented an
-OpenSSL/OQS-based framework for comparing classical, hybrid, and post-quantum
-TLS configurations under controlled and scenario-based conditions
-[7]. Together, these studies motivate measuring both
-compute-adjacent and communication-facing descriptors. They also make direct
+Paquin *et al.* benchmarked post-quantum cryptography in TLS, providing an
+earlier comparative foundation for protocol-level evaluation
+[10]. Montenegro *et al.* presented an OpenSSL/OQS-based framework
+for comparing classical, hybrid, and post-quantum TLS configurations under
+controlled and scenario-based conditions [13]. Dubetskyy and Cano studied native OpenSSL configurations
+with ML-KEM and ML-DSA using microbenchmarks, TLS handshakes, HTTP time to
+first byte, network impairment, packetization, and concurrency
+[14]. Demir *et al.* compared classical and post-quantum
+cryptography at both microbenchmark and TLS-handshake layers
+[15]. Together, this literature motivates measuring both
+compute-adjacent and communication-facing descriptors. It also makes direct
 transfer of absolute latency values inappropriate when implementations, hosts,
 credentials, or network designs differ.
 
@@ -197,7 +216,7 @@ configurations are listed in Table 1.
 **Table 1.** Evaluated TLS 1.3 configurations.
 
 `X25519MLKEM768` is the hybrid TLS 1.3 key-establishment group standardized
-by RFC 10024 [4]. In contrast, S4 is described only as an
+by RFC 10024 [6]. In contrast, S4 is described only as an
 implementation-supported MLKEM768/ML-DSA-65 configuration in the pinned
 OpenSSL build; it is neither labelled nor interpreted as a standardized hybrid
 group. Before data collection, every configuration completed three independent
@@ -663,33 +682,16 @@ and other sensitive or machine-specific artifacts are intentionally excluded.
 The retained raw data and metadata identify the exact campaign, source commit,
 analysis scripts, and SHA-256 integrity values used for the reported results.
 
-## CRediT authorship contribution statement
-
-Author confirmation required before submission. The author team must replace
-this notice with an accurate CRediT contribution statement approved by both
-authors.
-
 ## Funding
 
-Author confirmation required before submission. State all financial support
-for this work, including grant number(s), or state explicitly that the research
-received no specific grant.
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
 
 ## Declaration of competing interest
 
-Author confirmation required before submission. State either the applicable
-competing interests or the authors' confirmation that they have no known
-competing financial interests or personal relationships that could have
-appeared to influence the work reported in this paper.
-
-## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
-
-Author confirmation required before submission. Elsevier requires a transparent
-declaration when generative AI or AI-assisted technology has been used in
-manuscript preparation beyond basic spelling, grammar, or punctuation checks.
-The author team must insert an accurate statement naming the tool, describing
-the purpose of use, confirming human review and editing, and accepting full
-responsibility for the submitted content.
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
 
 ## References
 
@@ -699,10 +701,26 @@ responsibility for the submitted content.
 
 [3] National Institute of Standards and Technology, Module-Lattice-Based Digital Signature Standard, FIPS 204, August 2024. https://doi.org/10.6028/NIST.FIPS.204.
 
-[4] K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, and D. Stebila, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, RFC 10024, Internet Engineering Task Force, August 2026. https://doi.org/10.17487/RFC10024.
+[4] G. Alagic, E. Barker, L. Chen, D. Moody, A. Robinson, H. Silberg, and N. Waller, Recommendations for Key-Encapsulation Mechanisms, NIST SP 800-227, September 2025. https://doi.org/10.6028/NIST.SP.800-227.
 
-[5] D. Sikeridis, P. Kampanakis, and M. Devetsikiotis, Post-Quantum Authentication in TLS 1.3: A Performance Study, in: Network and Distributed System Security Symposium, 2020. https://doi.org/10.14722/ndss.2020.24203.
+[5] R. Housley, Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms, RFC 7696, Internet Engineering Task Force, November 2015. https://doi.org/10.17487/RFC7696.
 
-[6] M. Sosnowski, F. Wiedner, E. Hauser, L. Steger, D. Schoinianakis, S. Gallenmüller, and G. Carle, The Performance of Post-Quantum TLS 1.3, in: Companion of the 19th International Conference on Emerging Networking EXperiments and Technologies, 2023, pp. 19-27. https://doi.org/10.1145/3624354.3630585.
+[6] K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, and D. Stebila, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, RFC 10024, Internet Engineering Task Force, August 2026. https://doi.org/10.17487/RFC10024.
 
-[7] J. A. Montenegro, R. Rios, and J. López-Cerezo, A Performance Evaluation Framework for Post-Quantum TLS, Future Generation Computer Systems 175 (2026) 108062. https://doi.org/10.1016/j.future.2025.108062.
+[7] D. Stebila, S. Fluhrer, and S. Gueron, Hybrid Key Exchange in TLS 1.3, RFC 9954, Internet Engineering Task Force, July 2026. https://doi.org/10.17487/RFC9954.
+
+[8] J. W. Bos, C. Costello, M. Naehrig, and D. Stebila, Post-Quantum Key Exchange for the TLS Protocol from the Ring Learning with Errors Problem, in: 2015 IEEE Symposium on Security and Privacy, 2015, pp. 553-570. https://doi.org/10.1109/SP.2015.40.
+
+[9] D. Sikeridis, P. Kampanakis, and M. Devetsikiotis, Post-Quantum Authentication in TLS 1.3: A Performance Study, in: Network and Distributed System Security Symposium, 2020. https://doi.org/10.14722/ndss.2020.24203.
+
+[10] C. Paquin, D. Stebila, and G. Tamvada, Benchmarking Post-Quantum Cryptography in TLS, in: Post-Quantum Cryptography, LNCS 12100, 2020, pp. 72-91. https://doi.org/10.1007/978-3-030-44223-1_5.
+
+[11] R. Doring and M. Geitz, Post-Quantum Cryptography in Use: Empirical Analysis of the TLS Handshake Performance, in: 2022 IEEE/IFIP Network Operations and Management Symposium, 2022, pp. 1-5. https://doi.org/10.1109/NOMS54207.2022.9789913.
+
+[12] M. Sosnowski, F. Wiedner, E. Hauser, L. Steger, D. Schoinianakis, S. Gallenmüller, and G. Carle, The Performance of Post-Quantum TLS 1.3, in: Companion of the 19th International Conference on Emerging Networking EXperiments and Technologies, 2023, pp. 19-27. https://doi.org/10.1145/3624354.3630585.
+
+[13] J. A. Montenegro, R. Rios, and J. López-Cerezo, A Performance Evaluation Framework for Post-Quantum TLS, Future Generation Computer Systems 175 (2026) 108062. https://doi.org/10.1016/j.future.2025.108062.
+
+[14] V. Dubetskyy and M.-D. Cano, A Systems-Level Performance Study of Post-Quantum TLS with ML-KEM and ML-DSA in Modern OpenSSL, Information 17 (11) (2026) 1098. https://doi.org/10.3390/info17111098.
+
+[15] E. D. Demir, I. Gorgulu, and M. C. Onbaşli, Micro and Transport Layer Security Benchmarking of Post-Quantum Versus Classical Cryptography, IEEE Access 14 (2026) 56099-56111. https://doi.org/10.1109/ACCESS.2026.3682760.

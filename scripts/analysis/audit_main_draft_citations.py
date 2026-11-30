@@ -27,10 +27,18 @@ APPROVED = {
     "TLS9846": "TLS-9846",
     "NISTFIPS203": "NIST-203",
     "NISTFIPS204": "NIST-204",
+    "NISTSP800227": "NIST-227",
+    "RFC7696": "RFC-7696",
     "RFC10024": "RFC-10024",
+    "RFC9954": "RFC-9954",
+    "Bos2015": "BOS-2015",
     "Sikeridis2020": "SIKERIDIS-2020",
+    "Paquin2020": "PAQUIN-2020",
+    "DoringGeitz2022": "DORING-GEITZ-2022",
     "Sosnowski2023": "SOSNOWSKI-2023",
     "Montenegro2026": "MONTENEGRO-2026",
+    "DubetskyyCano2026": "DUBETSKYY-CANO-2026",
+    "Demir2026": "DEMIR-2026",
 }
 
 

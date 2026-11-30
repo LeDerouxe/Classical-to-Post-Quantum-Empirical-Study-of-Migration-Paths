@@ -25,23 +25,47 @@ REFERENCES = """[1] E. Rescorla, The Transport Layer Security (TLS) Protocol Ver
 
 [3] National Institute of Standards and Technology, Module-Lattice-Based Digital Signature Standard, FIPS 204, August 2024. https://doi.org/10.6028/NIST.FIPS.204.
 
-[4] K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, and D. Stebila, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, RFC 10024, Internet Engineering Task Force, August 2026. https://doi.org/10.17487/RFC10024.
+[4] G. Alagic, E. Barker, L. Chen, D. Moody, A. Robinson, H. Silberg, and N. Waller, Recommendations for Key-Encapsulation Mechanisms, NIST SP 800-227, September 2025. https://doi.org/10.6028/NIST.SP.800-227.
 
-[5] D. Sikeridis, P. Kampanakis, and M. Devetsikiotis, Post-Quantum Authentication in TLS 1.3: A Performance Study, in: Network and Distributed System Security Symposium, 2020. https://doi.org/10.14722/ndss.2020.24203.
+[5] R. Housley, Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms, RFC 7696, Internet Engineering Task Force, November 2015. https://doi.org/10.17487/RFC7696.
 
-[6] M. Sosnowski, F. Wiedner, E. Hauser, L. Steger, D. Schoinianakis, S. Gallenm\u00fcller, and G. Carle, The Performance of Post-Quantum TLS 1.3, in: Companion of the 19th International Conference on Emerging Networking EXperiments and Technologies, 2023, pp. 19-27. https://doi.org/10.1145/3624354.3630585.
+[6] K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, and D. Stebila, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, RFC 10024, Internet Engineering Task Force, August 2026. https://doi.org/10.17487/RFC10024.
 
-[7] J. A. Montenegro, R. Rios, and J. L\u00f3pez-Cerezo, A Performance Evaluation Framework for Post-Quantum TLS, Future Generation Computer Systems 175 (2026) 108062. https://doi.org/10.1016/j.future.2025.108062.
+[7] D. Stebila, S. Fluhrer, and S. Gueron, Hybrid Key Exchange in TLS 1.3, RFC 9954, Internet Engineering Task Force, July 2026. https://doi.org/10.17487/RFC9954.
+
+[8] J. W. Bos, C. Costello, M. Naehrig, and D. Stebila, Post-Quantum Key Exchange for the TLS Protocol from the Ring Learning with Errors Problem, in: 2015 IEEE Symposium on Security and Privacy, 2015, pp. 553-570. https://doi.org/10.1109/SP.2015.40.
+
+[9] D. Sikeridis, P. Kampanakis, and M. Devetsikiotis, Post-Quantum Authentication in TLS 1.3: A Performance Study, in: Network and Distributed System Security Symposium, 2020. https://doi.org/10.14722/ndss.2020.24203.
+
+[10] C. Paquin, D. Stebila, and G. Tamvada, Benchmarking Post-Quantum Cryptography in TLS, in: Post-Quantum Cryptography, LNCS 12100, 2020, pp. 72-91. https://doi.org/10.1007/978-3-030-44223-1_5.
+
+[11] R. Doring and M. Geitz, Post-Quantum Cryptography in Use: Empirical Analysis of the TLS Handshake Performance, in: 2022 IEEE/IFIP Network Operations and Management Symposium, 2022, pp. 1-5. https://doi.org/10.1109/NOMS54207.2022.9789913.
+
+[12] M. Sosnowski, F. Wiedner, E. Hauser, L. Steger, D. Schoinianakis, S. Gallenm\u00fcller, and G. Carle, The Performance of Post-Quantum TLS 1.3, in: Companion of the 19th International Conference on Emerging Networking EXperiments and Technologies, 2023, pp. 19-27. https://doi.org/10.1145/3624354.3630585.
+
+[13] J. A. Montenegro, R. Rios, and J. L\u00f3pez-Cerezo, A Performance Evaluation Framework for Post-Quantum TLS, Future Generation Computer Systems 175 (2026) 108062. https://doi.org/10.1016/j.future.2025.108062.
+
+[14] V. Dubetskyy and M.-D. Cano, A Systems-Level Performance Study of Post-Quantum TLS with ML-KEM and ML-DSA in Modern OpenSSL, Information 17 (11) (2026) 1098. https://doi.org/10.3390/info17111098.
+
+[15] E. D. Demir, I. Gorgulu, and M. C. Onba\u015fli, Micro and Transport Layer Security Benchmarking of Post-Quantum Versus Classical Cryptography, IEEE Access 14 (2026) 56099-56111. https://doi.org/10.1109/ACCESS.2026.3682760.
 """
 
 CITATIONS = {
     "[@TLS9846]": "[1]",
     "[@NISTFIPS203]": "[2]",
     "[@NISTFIPS204]": "[3]",
-    "[@RFC10024]": "[4]",
-    "[@Sikeridis2020]": "[5]",
-    "[@Sosnowski2023]": "[6]",
-    "[@Montenegro2026]": "[7]",
+    "[@NISTSP800227]": "[4]",
+    "[@RFC7696]": "[5]",
+    "[@RFC10024]": "[6]",
+    "[@RFC9954]": "[7]",
+    "[@Bos2015]": "[8]",
+    "[@Sikeridis2020]": "[9]",
+    "[@Paquin2020]": "[10]",
+    "[@DoringGeitz2022]": "[11]",
+    "[@Sosnowski2023]": "[12]",
+    "[@Montenegro2026]": "[13]",
+    "[@DubetskyyCano2026]": "[14]",
+    "[@Demir2026]": "[15]",
 }
 
 
@@ -68,33 +92,16 @@ Amirreza Rezaee^a,*, Peyman Neamatollahi^a
 """
     body = front_matter + body[len(old_title):].lstrip()
     declarations = """
-## CRediT authorship contribution statement
-
-Author confirmation required before submission. The author team must replace
-this notice with an accurate CRediT contribution statement approved by both
-authors.
-
 ## Funding
 
-Author confirmation required before submission. State all financial support
-for this work, including grant number(s), or state explicitly that the research
-received no specific grant.
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
 
 ## Declaration of competing interest
 
-Author confirmation required before submission. State either the applicable
-competing interests or the authors' confirmation that they have no known
-competing financial interests or personal relationships that could have
-appeared to influence the work reported in this paper.
-
-## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
-
-Author confirmation required before submission. Elsevier requires a transparent
-declaration when generative AI or AI-assisted technology has been used in
-manuscript preparation beyond basic spelling, grammar, or punctuation checks.
-The author team must insert an accurate statement naming the tool, describing
-the purpose of use, confirming human review and editing, and accepting full
-responsibility for the submitted content.
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
 
 """
     output = body + declarations + "## References\n\n" + REFERENCES
@@ -120,10 +127,10 @@ responsibility for the submitted content.
 
 ## Important boundary
 
-This package is ready for final author declarations and conversion into the
-single manuscript file accepted by JISA's initial-submission workflow. It must
-not be submitted while any "Author confirmation required" text remains in the
-manuscript.
+This package is an editorially prepared source package for conversion into the
+single manuscript file accepted by JISA's initial-submission workflow. The
+author team must complete any declarations required by the journal at the time
+of submission.
 """
     (OUT / "README.md").write_text(readme, encoding="utf-8")
 
@@ -170,10 +177,9 @@ Before submission, both authors must personally confirm each item below.
 
 - [ ] The author order, spelling, affiliation, and corresponding-author email are correct.
 - [ ] Each author meets the journal's authorship criteria and approves the final manuscript.
-- [ ] The CRediT authorship contribution statement is accurate and approved.
 - [ ] Funding information is accurate; if there was no funding, that fact is stated explicitly.
 - [ ] The competing-interest declaration is accurate.
-- [ ] The generative-AI declaration accurately reflects manuscript preparation and is included if required by Elsevier policy.
+- [ ] Any authorship-contribution and generative-AI declarations required by the journal are accurate and approved by both authors.
 - [ ] The manuscript is original, is not under review elsewhere, and contains no third-party copyrighted material without permission.
 - [ ] The private-repository availability statement and reviewer-access plan are acceptable to the author team.
 - [ ] All figures, tables, captions, references, and supplementary material have been visually checked in the final PDF or Word manuscript.

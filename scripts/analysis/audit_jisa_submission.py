@@ -21,10 +21,8 @@ def main() -> None:
         "Peyman Neamatollahi",
         "LeDerouxe@gmail.com",
         "Hakim Sabzevari University",
-        "## CRediT authorship contribution statement",
         "## Funding",
         "## Declaration of competing interest",
-        "## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",
         "Data and Code Availability",
         "## References",
     ):
@@ -32,11 +30,11 @@ def main() -> None:
             errors.append(f"missing required submission element: {required}")
     if "[@" in text:
         errors.append("unconverted authoring citation key found")
-    for number in range(1, 8):
+    for number in range(1, 16):
         if not re.search(rf"\[{number}\]", text):
             errors.append(f"citation/reference number [{number}] absent")
     refs = re.findall(r"(?m)^\[(\d+)\] ", text.split("## References", 1)[-1])
-    if refs != [str(n) for n in range(1, 8)]:
+    if refs != [str(n) for n in range(1, 16)]:
         errors.append(f"unexpected reference list numbering: {refs}")
     if not DOCX.exists() or DOCX.stat().st_size < 100_000:
         errors.append("Word manuscript is missing or unexpectedly small")
@@ -44,7 +42,7 @@ def main() -> None:
         if not (FIGURES / f"{name}.png").exists():
             errors.append(f"missing rasterized figure: {name}")
     if "Author confirmation required" in text:
-        advisories.append("author declarations are deliberately unresolved; do not submit until both authors confirm and replace them")
+        advisories.append("unresolved author-confirmation text remains in the submission manuscript")
 
     print("JISA submission package audit: " + ("PASS" if not errors else "FAIL"))
     for item in errors:

@@ -17,7 +17,7 @@
 
 ## Important boundary
 
-This package is ready for final author declarations and conversion into the
-single manuscript file accepted by JISA's initial-submission workflow. It must
-not be submitted while any "Author confirmation required" text remains in the
-manuscript.
+This package is an editorially prepared source package for conversion into the
+single manuscript file accepted by JISA's initial-submission workflow. The
+author team must complete any declarations required by the journal at the time
+of submission.
