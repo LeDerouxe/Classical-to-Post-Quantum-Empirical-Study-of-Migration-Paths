@@ -23,6 +23,7 @@ def main() -> None:
         "Hakim Sabzevari University",
         "## Funding",
         "## Declaration of competing interest",
+        "## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",
         "Data and Code Availability",
         "## References",
     ):

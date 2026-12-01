@@ -103,6 +103,12 @@ The authors declare that they have no known competing financial interests or
 personal relationships that could have appeared to influence the work reported
 in this paper.
 
+## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+During preparation of this work, the authors used OpenAI Codex for manuscript
+organization, language refinement, and research-code debugging. The authors
+reviewed the output and take full responsibility for the final content.
+
 """
     output = body + declarations + "## References\n\n" + REFERENCES
     OUT.mkdir(parents=True, exist_ok=True)
