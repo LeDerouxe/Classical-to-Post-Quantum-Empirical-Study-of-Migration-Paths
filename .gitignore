@@ -36,9 +36,23 @@ environment/**/local/
 *.pem
 *.p12
 *.pfx
+*.crt
+*.cer
+*.csr
+*.der
+*.jks
+*.keystore
 .env
 .env.*
+.envrc
+secrets/
+private/
 configs/local/
+
+# Author-only office files and generated submission outputs
+*.docx
+*.pdf
+~$*.docx
 
 # IDE and operating-system files
 .vscode/

@@ -8,7 +8,7 @@ Before submission, both authors must personally confirm each item below.
 - [ ] The competing-interest declaration is accurate.
 - [ ] Any authorship-contribution and generative-AI declarations required by the journal are accurate and approved by both authors.
 - [ ] The manuscript is original, is not under review elsewhere, and contains no third-party copyrighted material without permission.
-- [ ] The private-repository availability statement and reviewer-access plan are acceptable to the author team.
+- [ ] The public-repository availability statement is accurate, and the exact submission revision has a release tag.
 - [ ] All figures, tables, captions, references, and supplementary material have been visually checked in the final PDF or Word manuscript.
 - [ ] The final manuscript contains no bracketed instructions or "Author confirmation required" text.
 

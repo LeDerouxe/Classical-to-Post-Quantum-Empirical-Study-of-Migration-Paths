@@ -635,11 +635,9 @@ RTT افزودهٔ ۱۰، ۵۰ و ۱۰۰ ms به یک RTT افزوده نزدی�
 کمپین‌ها، metadata هر batch، رکوردهای یکپارچگی، شکل‌های تولیدشده و متن منبع
 مقاله در repository پروژه نگهداری می‌شوند:
 <https://github.com/LeDerouxe/Classical-to-Post-Quantum-Empirical-Study-of-Migration-Paths>.
-در زمان submission، repository خصوصی است. یک snapshot فقط‌خواندنی از revision
-استفاده‌شده برای submission، شامل artifactهای لازم برای بازتولید تحلیل‌های
-گزارش‌شده، در صورت درخواست در اختیار editor یا reviewer قرار می‌گیرد. انتشار
-عمومی احتمالی با تصمیم نویسنده و بر اساس سیاست دسترسی به دادهٔ venue هدف انجام
-خواهد شد.
+در زمان submission، repository عمومی است و شامل artifactهای لازم برای
+بازتولید تحلیل‌های گزارش‌شده است. پیش از submission، یک release tag برای مشخص
+کردن revision دقیقِ به‌کاررفته در مقاله ایجاد خواهد شد.
 
 کلیدهای خصوصی، گواهی‌نامه‌های تولیدشدهٔ محلی، محصولات build محلی و دیگر
 artifactهای حساس یا وابسته به ماشین، عمداً حذف شده‌اند. داده‌های خام و metadata

@@ -671,11 +671,10 @@ The analysis code, harnesses, versioned configurations, non-sensitive raw
 campaign CSVs, batch metadata, integrity records, generated figures, and
 manuscript source are maintained in the project repository:
 <https://github.com/LeDerouxe/Classical-to-Post-Quantum-Empirical-Study-of-Migration-Paths>.
-At the time of submission, the repository is private. A read-only snapshot of
-the revision used for submission, including the artifacts needed to reproduce
-the reported analyses, can be provided to an editor or reviewer on request.
-Any public release will be decided by the author in accordance with the target
-venue's data-availability policy.
+At the time of submission, the repository is public and contains the
+non-sensitive artifacts needed to reproduce the reported analyses. A release
+tag identifying the exact submission revision will be created before
+submission.
 
 Private keys, locally generated certificates, machine-local build products,
 and other sensitive or machine-specific artifacts are intentionally excluded.
