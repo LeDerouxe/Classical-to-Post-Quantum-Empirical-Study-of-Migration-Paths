@@ -431,8 +431,8 @@ pair. Each cell contains three retained fresh attempts.
 
 In this local implementation, D completed with every evaluated profile,
 retaining the ECDSA path with L and H and the ML-DSA-65/MLKEM768 path with Q.
-
-![Supplementary Figure S2. Migration-profile compatibility matrix.](figures/figure-s2-compatibility-matrix.svg)
+Supplementary Figure S2 provides an optional graphical rendering of the same
+matrix; it adds no outcome beyond Table 4.
 
 ### 4.5 Windows direction-validation follow-up
 
@@ -680,6 +680,14 @@ Private keys, locally generated certificates, machine-local build products,
 and other sensitive or machine-specific artifacts are intentionally excluded.
 The retained raw data and metadata identify the exact campaign, source commit,
 analysis scripts, and SHA-256 integrity values used for the reported results.
+
+## CRediT authorship contribution statement
+
+Amirreza Rezaee: Conceptualization, Software, Investigation, Formal analysis,
+Data curation, Visualization, Writing – original draft.
+
+Peyman Neamatollahi: Methodology, Data curation, Writing – review & editing,
+Supervision, Project administration.
 
 ## Funding
 

@@ -12,7 +12,8 @@
 
 - `jisa-submission-manuscript-en.md`: the English manuscript packaged for JISA,
   with numerical citations and a numbered reference list.
-- `cover-letter.md`: editable cover-letter draft.
+- `cover-letter.md`: author-controlled draft, deliberately not generated or
+  modified by this script.
 - `submission-readiness.md`: the final author-confirmation and upload checklist.
 
 ## Important boundary

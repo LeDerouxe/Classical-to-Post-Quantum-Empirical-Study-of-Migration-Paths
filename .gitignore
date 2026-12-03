@@ -53,6 +53,7 @@ configs/local/
 *.docx
 *.pdf
 ~$*.docx
+submission/jisa/qa-render/
 
 # IDE and operating-system files
 .vscode/

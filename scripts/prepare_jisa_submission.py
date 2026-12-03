@@ -92,6 +92,14 @@ Amirreza Rezaee^a,*, Peyman Neamatollahi^a
 """
     body = front_matter + body[len(old_title):].lstrip()
     declarations = """
+## CRediT authorship contribution statement
+
+Amirreza Rezaee: Conceptualization, Software, Investigation, Formal analysis,
+Data curation, Visualization, Writing – original draft.
+
+Peyman Neamatollahi: Methodology, Data curation, Writing – review & editing,
+Supervision, Project administration.
+
 ## Funding
 
 This research did not receive any specific grant from funding agencies in the
@@ -128,7 +136,8 @@ reviewed the output and take full responsibility for the final content.
 
 - `jisa-submission-manuscript-en.md`: the English manuscript packaged for JISA,
   with numerical citations and a numbered reference list.
-- `cover-letter.md`: editable cover-letter draft.
+- `cover-letter.md`: author-controlled draft, deliberately not generated or
+  modified by this script.
 - `submission-readiness.md`: the final author-confirmation and upload checklist.
 
 ## Important boundary
@@ -140,44 +149,6 @@ of submission.
 """
     (OUT / "README.md").write_text(readme, encoding="utf-8")
 
-    cover = f"""Dear Editor,
-
-Please consider our manuscript, \"{TITLE},\" for publication as a research
-article in the *Journal of Information Security and Applications*.
-
-The manuscript reports a controlled and reproducible empirical case study of
-four TLS 1.3 migration configurations in native OpenSSL 3.5.9. It separates
-configuration-level fresh-handshake behavior from migration-path compatibility
-and controlled network sensitivity. The primary campaign uses randomized
-batches and retained raw artifacts; separate compatibility, Windows, and
-fixed-delay follow-ups are reported without pooling their measurements.
-
-We believe the manuscript fits JISA because it addresses practical information
-security and cryptographic protection in a deployed protocol context, combining
-TLS configuration, implementation evidence, empirical evaluation, and
-reproducibility artifacts.
-
-The manuscript is original, has not been published previously, and is not under
-consideration by another journal. All authors have approved the manuscript and
-agree to its submission. [Replace this paragraph only after both authors have
-personally confirmed these statements.]
-
-The analysis code, versioned configurations, non-sensitive raw campaign data,
-metadata, integrity records, figures, and manuscript source are maintained at:
-https://github.com/LeDerouxe/Classical-to-Post-Quantum-Empirical-Study-of-Migration-Paths
-The repository is public and contains the non-sensitive artifacts needed to
-reproduce the reported analyses. A release tag identifying the exact
-submission revision will be created before submission.
-
-Sincerely,
-
-Amirreza Rezaee
-Department of Computer Engineering, Faculty of Electrical and Computer
-Engineering, Hakim Sabzevari University, Sabzevar, Iran
-LeDerouxe@gmail.com
-"""
-    (OUT / "cover-letter.md").write_text(cover, encoding="utf-8")
-
     checklist = """# Final author-confirmation and upload checklist
 
 Before submission, both authors must personally confirm each item below.
@@ -186,7 +157,7 @@ Before submission, both authors must personally confirm each item below.
 - [ ] Each author meets the journal's authorship criteria and approves the final manuscript.
 - [ ] Funding information is accurate; if there was no funding, that fact is stated explicitly.
 - [ ] The competing-interest declaration is accurate.
-- [ ] Any authorship-contribution and generative-AI declarations required by the journal are accurate and approved by both authors.
+- [x] The CRediT authorship-contribution and generative-AI declarations are accurate and approved by both authors.
 - [ ] The manuscript is original, is not under review elsewhere, and contains no third-party copyrighted material without permission.
 - [ ] The public-repository availability statement is accurate, and the exact submission revision has a release tag.
 - [ ] All figures, tables, captions, references, and supplementary material have been visually checked in the final PDF or Word manuscript.
@@ -197,8 +168,8 @@ Before submission, both authors must personally confirm each item below.
 1. One complete English manuscript file, including title page, abstract,
    keywords, figures, tables, declarations, and references.
 2. Cover letter.
-3. Supplementary material, if selected for public publication or confidential
-   reviewer/editor access.
+3. One separate English supplementary-material file, containing optional
+   reproduction detail and nonessential figures.
 4. Any files requested by the Editorial Manager workflow at the time of upload.
 """
     (OUT / "submission-readiness.md").write_text(checklist, encoding="utf-8")

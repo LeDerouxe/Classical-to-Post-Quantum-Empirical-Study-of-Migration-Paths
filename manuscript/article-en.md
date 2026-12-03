@@ -425,8 +425,8 @@ pair. Each cell contains three retained fresh attempts.
 
 In this local implementation, D completed with every evaluated profile,
 retaining the ECDSA path with L and H and the ML-DSA-65/MLKEM768 path with Q.
-
-![Supplementary Figure S2. Migration-profile compatibility matrix.](figures/figure-s2-compatibility-matrix.svg)
+Supplementary Figure S2 provides an optional graphical rendering of the same
+matrix; it adds no outcome beyond Table 4.
 
 ### 4.5 Windows direction-validation follow-up
 
