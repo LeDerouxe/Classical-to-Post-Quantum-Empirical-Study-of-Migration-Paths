@@ -10,6 +10,11 @@ checksums, protocols, and analysis scripts are versioned in the project
 repository. Supplementary tables identify those artifacts and the boundaries
 of the evidence they support.
 
+No reported claim requires consultation of this file: the main manuscript
+contains the outcome tables, confidence intervals, compatibility outcomes, and
+network-sensitivity results needed to evaluate its conclusions. This document
+adds only reproduction-oriented detail and optional graphical views.
+
 ## S2 Evaluated configuration matrix
 
 | Case | Key-establishment group | Server authentication | Role in the study |

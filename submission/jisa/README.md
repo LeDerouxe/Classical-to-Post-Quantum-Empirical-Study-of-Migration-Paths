@@ -12,6 +12,8 @@
 
 - `jisa-submission-manuscript-en.md`: the English manuscript packaged for JISA,
   with numerical citations and a numbered reference list.
+- `jisa-supplementary-material-en.docx`: the separate English supplementary
+  file, generated locally from `manuscript/supplementary-en.md`.
 - `cover-letter.md`: author-controlled draft, deliberately not generated or
   modified by this script.
 - `submission-readiness.md`: the final author-confirmation and upload checklist.
