@@ -83,11 +83,12 @@ def main() -> None:
 
     front_matter = f"""# {TITLE}
 
-Amirreza Rezaee^a,*, Peyman Neamatollahi^a
+Amirreza Rezaee^a, Peyman Neamatollahi^a,*
 
 ^a {AFFILIATION}
 
-*Corresponding author: LeDerouxe@gmail.com
+*Corresponding author: Peyman Neamatollahi
+  (p.neamatollahi@hsu.ac.ir)
 
 """
     body = front_matter + body[len(old_title):].lstrip()
@@ -128,7 +129,7 @@ reviewed the output and take full responsibility for the final content.
 
 - Journal: *Journal of Information Security and Applications* (JISA)
 - Article type: Research article
-- Corresponding author: Amirreza Rezaee (`LeDerouxe@gmail.com`)
+- Corresponding author: Peyman Neamatollahi (`p.neamatollahi@hsu.ac.ir`)
 - Authors: Amirreza Rezaee; Peyman Neamatollahi
 - Affiliation: {AFFILIATION}
 
@@ -136,6 +137,8 @@ reviewed the output and take full responsibility for the final content.
 
 - `jisa-submission-manuscript-en.md`: the English manuscript packaged for JISA,
   with numerical citations and a numbered reference list.
+- `jisa-supplementary-material-en.docx`: the separate English supplementary
+  file, generated locally from `manuscript/supplementary-en.md`.
 - `cover-letter.md`: author-controlled draft, deliberately not generated or
   modified by this script.
 - `submission-readiness.md`: the final author-confirmation and upload checklist.
@@ -161,6 +164,12 @@ Before submission, both authors must personally confirm each item below.
 - [ ] The manuscript is original, is not under review elsewhere, and contains no third-party copyrighted material without permission.
 - [ ] The public-repository availability statement is accurate, and the exact submission revision has a release tag.
 - [ ] All figures, tables, captions, references, and supplementary material have been visually checked in the final PDF or Word manuscript.
+- [ ] The submission Word files use left-aligned text, including references; no
+  full justification or manual hyphenation has been applied.
+- [ ] The submission Word files contain no running header, footer, or page
+  number unless the Editorial Manager workflow specifically requests one.
+- [ ] The author-controlled cover letter identifies Peyman Neamatollahi as
+  corresponding author and uses p.neamatollahi@hsu.ac.ir.
 - [ ] The final manuscript contains no bracketed instructions or "Author confirmation required" text.
 
 ## Upload set for JISA initial submission

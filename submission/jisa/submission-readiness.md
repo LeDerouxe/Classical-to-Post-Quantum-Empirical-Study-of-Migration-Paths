@@ -10,6 +10,12 @@ Before submission, both authors must personally confirm each item below.
 - [ ] The manuscript is original, is not under review elsewhere, and contains no third-party copyrighted material without permission.
 - [ ] The public-repository availability statement is accurate, and the exact submission revision has a release tag.
 - [ ] All figures, tables, captions, references, and supplementary material have been visually checked in the final PDF or Word manuscript.
+- [ ] The submission Word files use left-aligned text, including references; no
+  full justification or manual hyphenation has been applied.
+- [ ] The submission Word files contain no running header, footer, or page
+  number unless the Editorial Manager workflow specifically requests one.
+- [ ] The author-controlled cover letter identifies Peyman Neamatollahi as
+  corresponding author and uses p.neamatollahi@hsu.ac.ir.
 - [ ] The final manuscript contains no bracketed instructions or "Author confirmation required" text.
 
 ## Upload set for JISA initial submission

@@ -67,7 +67,7 @@ def main() -> None:
         "# Front-Matter Audit", "",
         f"**Status: {status}.** This audit checks the approved bilingual titles, English abstract length, citation-free abstracts, keyword counts, and required qualitative-result elements.", "",
         "## Checks", "",
-        f"- English abstract words: {english_words} (limit: 250).",
+        f"- English abstract words: {english_words} (project guardrail: 250).",
         f"- English keywords: {len(en_keyword_items)}; Persian keywords: {len(fa_keyword_items)}.",
         "- Both abstracts contain no in-text citation keys; the English abstract reports results qualitatively rather than with detailed result values.",
         "- Both titles match the approved wording.",

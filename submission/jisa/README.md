@@ -4,7 +4,7 @@
 
 - Journal: *Journal of Information Security and Applications* (JISA)
 - Article type: Research article
-- Corresponding author: Amirreza Rezaee (`LeDerouxe@gmail.com`)
+- Corresponding author: Peyman Neamatollahi (`p.neamatollahi@hsu.ac.ir`)
 - Authors: Amirreza Rezaee; Peyman Neamatollahi
 - Affiliation: Department of Computer Engineering, Faculty of Electrical and Computer Engineering, Hakim Sabzevari University, Sabzevar, Iran
 

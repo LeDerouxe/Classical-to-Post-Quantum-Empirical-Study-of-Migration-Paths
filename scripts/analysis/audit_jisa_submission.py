@@ -19,7 +19,9 @@ def main() -> None:
     for required in (
         "Amirreza Rezaee",
         "Peyman Neamatollahi",
-        "LeDerouxe@gmail.com",
+        "Amirreza Rezaee^a, Peyman Neamatollahi^a,*",
+        "*Corresponding author: Peyman Neamatollahi",
+        "p.neamatollahi@hsu.ac.ir",
         "Hakim Sabzevari University",
         "## CRediT authorship contribution statement",
         "Amirreza Rezaee: Conceptualization, Software, Investigation, Formal analysis,",
