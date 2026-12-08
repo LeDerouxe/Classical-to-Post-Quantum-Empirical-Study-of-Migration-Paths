@@ -1,35 +1,53 @@
-Dear Editor,
+Peyman Neamatollahi
 
-Please consider our manuscript, "From Classical to Post-Quantum: An Empirical Study of TLS Migration Paths, Performance Overhead, and Compatibility," for publication as a research
-article in the *Journal of Information Security and Applications*.
+Corresponding author, Hakim Sabzevari University
+p.neamatollahi@hsu.ac.ir
 
-The manuscript reports a controlled and reproducible empirical case study of
-four TLS 1.3 migration configurations in native OpenSSL 3.5.9. It separates
-configuration-level fresh-handshake behavior from migration-path compatibility
-and controlled network sensitivity. The primary campaign uses randomized
-batches and retained raw artifacts; separate compatibility, Windows, and
-fixed-delay follow-ups are reported without pooling their measurements.
+6 December 2026
 
-We believe the manuscript fits JISA because it addresses practical information
-security and cryptographic protection in a deployed protocol context, combining
-TLS configuration, implementation evidence, empirical evaluation, and
-reproducibility artifacts.
+Editors
+*Journal of Information Security and Applications*
 
-The manuscript is original, has not been published previously, and is not under
-consideration by another journal. All authors have approved the manuscript and
-agree to its submission. [Replace this paragraph only after both authors have
-personally confirmed these statements.]
+Dear Editors,
 
-The analysis code, versioned configurations, non-sensitive raw campaign data,
-metadata, integrity records, figures, and manuscript source are maintained at:
-https://github.com/LeDerouxe/Classical-to-Post-Quantum-Empirical-Study-of-Migration-Paths
-The repository is public and contains the non-sensitive artifacts needed to
-reproduce the reported analyses. A release tag identifying the exact
-submission revision will be created before submission.
+Please consider the manuscript, “From Classical to Post-Quantum: An Empirical
+Study of TLS Migration Paths, Performance Overhead, and Compatibility,” for
+publication as a research article in the *Journal of Information Security and
+Applications*.
+
+The manuscript examines practical choices involved in introducing
+post-quantum cryptography into TLS 1.3. It separates the effect of changing
+key establishment from the effect of changing authentication and evaluates four
+native OpenSSL 3.5.9 configurations. A randomized Ubuntu campaign measures
+fresh-handshake latency and communication and resource descriptors; separate
+studies examine local compatibility, the direction of contrasts on Windows on
+the same hardware, and sensitivity to fixed network delay.
+
+The results show that hybrid key establishment with ECDSA authentication had
+the smallest median latency increase relative to the classical baseline. The
+ML-DSA configurations exchanged more payload bytes and had larger latency
+contrasts. In the local compatibility matrix, a dual-capable profile completed
+verified connections with all four tested profiles, whereas strict
+post-quantum profiles could not negotiate with peers limited to classical or
+hybrid groups. At higher fixed delays, the ML-DSA configurations exhibited
+median contrasts close to one configured round trip.
+
+We believe the work fits JISA because it addresses applied information
+security in a widely deployed protocol, combines implementation-level TLS
+evidence with controlled empirical evaluation, and makes the underlying
+non-sensitive data, metadata, analysis code, and documentation publicly
+available for audit and reproduction.
+
+The manuscript is original, has not been published previously, and is not
+under consideration by another journal. All authors have approved the
+manuscript and agree to its submission.
+
+The supporting repository is publicly available at:
+<https://github.com/LeDerouxe/Classical-to-Post-Quantum-Empirical-Study-of-Migration-Paths>.
+A release tag identifying the exact submission revision will be created before
+submission.
 
 Sincerely,
 
-Amirreza Rezaee
-Department of Computer Engineering, Faculty of Electrical and Computer
-Engineering, Hakim Sabzevari University, Sabzevar, Iran
-LeDerouxe@gmail.com
+Peyman Neamatollahi
+Corresponding author on behalf of all authors

@@ -16,6 +16,8 @@
   file, generated locally from `manuscript/supplementary-en.md`.
 - `cover-letter.md`: author-controlled draft, deliberately not generated or
   modified by this script.
+- `highlights.md`: concise editorial highlights for upload if requested by the
+  Editorial Manager workflow.
 - `submission-readiness.md`: the final author-confirmation and upload checklist.
 
 ## Important boundary

@@ -2,30 +2,27 @@
 
 ## Abstract
 
-Post-quantum migration in Transport Layer Security (TLS) 1.3 changes more
-than a single cryptographic primitive: it can affect key establishment,
-authentication material, negotiation policy, and peer compatibility. Existing
-PQ-TLS evaluations have measured important performance dimensions, but the
-configuration effects of key establishment and authentication, migration-path
-compatibility, and controlled network sensitivity are often reported
-separately. This paper presents a controlled, reproducible case study of four
-native OpenSSL 3.5.9 configurations spanning a classical baseline, hybrid key
-establishment, post-quantum authentication, and an implementation-supported
-post-quantum configuration. The study combines a randomized Ubuntu campaign,
-a local compatibility matrix, a separately reported Windows validation on the
-same hardware, and fixed-delay network follow-ups. The hybrid
-key-establishment configuration exhibited the smallest increase in median
-fresh-handshake latency relative to the classical baseline, whereas the
-configurations using ML-DSA produced larger handshake communication footprints
-and higher latency. Under fixed added delay, the latter contrasts approached
-one additional round trip, while the hybrid-key-establishment contrast
-remained close to the baseline. The defined dual-capable profile completed
-verified local handshakes with each evaluated peer profile. These findings are
-bounded to the pinned implementation, hardware, local credentials, and
-controlled transport conditions; they do not establish Internet-scale
-interoperability, browser behavior, production performance, or causal network
-mechanisms. Raw artifacts, metadata, and analysis scripts are retained to make
-the reported evidence auditable.
+Migrating Transport Layer Security (TLS) to post-quantum cryptography changes
+both the cost of a fresh handshake and the set of peers that can complete it. A
+change in key establishment can be introduced while retaining classical
+authentication, whereas a change in authentication also affects credentials
+and trust. This study examines four TLS 1.3 configurations in native OpenSSL,
+ranging from classical X25519 and elliptic-curve signatures to post-quantum key
+establishment and signatures. It measures client handshake latency and
+transport and resource usage on Ubuntu, checks the direction of latency
+differences on Windows on the same hardware, and examines sensitivity to fixed
+network delay. A separate experiment tests which pairs of locally configured
+peers can negotiate and verify a connection. Hybrid key establishment with
+classical authentication produced the smallest increase in median latency
+relative to the classical baseline. The two configurations using ML-DSA
+signatures exchanged more bytes and incurred larger delays. At the higher
+imposed delays, their median latency differences approached the duration of one
+configured round trip. A dual-capable profile completed verified connections
+with each tested profile, while strict post-quantum peers could not connect to
+peers supporting only classical or hybrid groups. These results characterize
+specific configuration changes and locally observed compatibility. Performance
+during a live rollout and the transport mechanism behind the delay pattern
+remain open questions.
 
 **Keywords—** Transport Layer Security; post-quantum cryptography; migration
 paths; performance evaluation; interoperability.
@@ -160,6 +157,20 @@ compute-adjacent and communication-facing descriptors. It also makes direct
 transfer of absolute latency values inappropriate when implementations, hosts,
 credentials, or network designs differ.
 
+Table 1 places the study alongside recent work with related systems-level
+scope. The studies are complementary rather than directly comparable: their
+implementations, machines, credentials, endpoints, and measurements differ.
+
+| Study | Implementation and design | Measurements and scope |
+| --- | --- | --- |
+| Montenegro *et al.* [@Montenegro2026] | OpenSSL with OQS; classical, hybrid, and post-quantum configurations. | Primitive and TLS costs, configurable delay and packet-loss scenarios, and controlled network conditions. |
+| Dubetskyy and Cano [@DubetskyyCano2026] | OpenSSL 3.4.1 with the OQS provider and native OpenSSL 3.5.0 on two x86-64 systems. | TLS timing, HTTP time to first byte, packetization, impairment, and concurrency. |
+| Demir *et al.* [@Demir2026] | Primitive benchmarks and low-RTT TLS 1.3 packet captures. | Intervals from ClientHello to ServerHello and to handshake completion, plus handshake bytes. |
+| This study | Native OpenSSL 3.5.9; fixed algorithms for timing and separately negotiated local peer profiles. | Client `SSL_connect()` contrasts, checked group and credential selection per profile pair, same-device Windows direction check, and fixed RTTs. |
+
+**Table 1.** Comparison of the scope and measurement design of selected
+empirical PQ-TLS studies.
+
 ### 2.3 Position of this study
 
 This study complements, rather than numerically ranks itself against, prior
@@ -198,16 +209,19 @@ interoperability, public-PKI behavior, or production deployment outcomes.
 All cases forced TLS 1.3 and `TLS_AES_128_GCM_SHA256`. Session tickets and
 session caches were disabled. Each observation used a fresh client process and
 a fresh server process configured to accept one connection. The four evaluated
-configurations are listed in Table 1.
+configurations are listed in Table 2.
 
-| Case | Key-establishment group | Server authentication |
+| Case | Key-establishment group | Server authentication | Compatibility-study client/server pair |
 | --- | --- | --- |
-| S0 | X25519 | ECDSA P-256 |
-| S2 | X25519MLKEM768 | ECDSA P-256 |
-| S3 | X25519MLKEM768 | ML-DSA-65 |
-| S4 | MLKEM768 | ML-DSA-65 |
+| S0 | X25519 | ECDSA P-256 | D / L |
+| S2 | X25519MLKEM768 | ECDSA P-256 | D / H |
+| S3 | X25519MLKEM768 | ML-DSA-65 | D / D |
+| S4 | MLKEM768 | ML-DSA-65 | D / Q |
 
-**Table 1.** Evaluated TLS 1.3 configurations.
+**Table 2.** Evaluated TLS 1.3 configurations and illustrative local
+compatibility-study profile pairs. The D profile has a broader negotiation
+policy than any individual timed configuration; its definitions appear in
+Section 3.6.
 
 `X25519MLKEM768` is the hybrid TLS 1.3 key-establishment group standardized
 by RFC 10024 [@RFC10024]. In contrast, S4 is described only as an
@@ -241,18 +255,21 @@ integrity information.
 ### 3.4 Measurements
 
 The primary endpoint was the client-side TLS-handshake duration, defined as the
-`CLOCK_MONOTONIC_RAW` interval immediately around `SSL_connect()`. TCP-connect
-duration was recorded separately. Client and server CPU times were per-thread
-`getrusage` user-plus-system deltas over their documented role boundaries, and
-peak resident-set size (RSS) was the `ru_maxrss` value of each fresh process.
+`CLOCK_MONOTONIC_RAW` interval immediately around `SSL_connect()` after
+`connect()` had returned successfully. TCP-connect duration was recorded
+separately. Client CPU time covered TCP connection and `SSL_connect()`;
+server CPU time covered `SSL_accept()`. Both were per-thread `getrusage`
+user-plus-system deltas over those documented role boundaries. Peak
+resident-set size (RSS) was the `ru_maxrss` value of each fresh process.
 
 Communication descriptors were obtained at successful `SSL_connect()` from
 client-side Linux per-socket `TCP_INFO` counters: transmitted plus received TCP
-payload bytes and observed TCP segments. A separate packet-capture smoke check
-validated those counters for all four cases. No application payload was sent,
-and session tickets were disabled. Thus, the communication descriptors cover
-the defined handshake boundary; they exclude close packets and network headers
-and do not estimate external-network transfer time.
+payload bytes and observed TCP segments. The counters may include TCP control
+traffic accumulated before teardown. A separate packet-capture smoke check
+validated their use for all four cases. No application payload was sent, and
+session tickets were disabled. Thus, the communication descriptors cover the
+defined handshake boundary; they exclude close packets and network headers and
+do not estimate external-network transfer time.
 
 ### 3.5 Statistical analysis
 
@@ -354,7 +371,7 @@ guards also passed at the start and end of every batch.
 
 ### 4.2 Primary handshake latency
 
-Table 2 reports client-side `SSL_connect()` duration in the primary Ubuntu
+Table 3 reports client-side `SSL_connect()` duration in the primary Ubuntu
 loopback campaign. S0 had a median of 0.834 ms. The corresponding medians for
 S2, S3, and S4 were 0.989, 1.436, and 1.312 ms. Relative to S0, the
 batch-aware median contrasts were +0.156 ms for S2, +0.603 ms for S3, and
@@ -367,33 +384,36 @@ batch-aware median contrasts were +0.156 ms for S2, +0.603 ms for S3, and
 | S3 | 150 | 1.436 | [1.337, 1.538] | 0.642 | +0.603 | [+0.501, +0.700] |
 | S4 | 150 | 1.312 | [1.219, 1.460] | 0.663 | +0.478 | [+0.383, +0.621] |
 
-**Table 2.** Primary Ubuntu latency results. Intervals are 20,000-resample,
+**Table 3.** Primary Ubuntu latency results. Intervals are 20,000-resample,
 batch-aware percentile-bootstrap intervals.
 
 The direction of every non-classical contrast was positive in all five
 retained batches. The observed batch-level contrast ranges were +0.116 to
 +0.226 ms for S2, +0.496 to +0.653 ms for S3, and +0.380 to +0.546 ms for S4.
-No measured observation or completed batch was removed from this analysis.
+Holding the five observed batch memberships fixed gave 95% sensitivity
+intervals of [+0.128, +0.192] ms, [+0.516, +0.694] ms, and [+0.398, +0.597]
+ms, respectively. No measured observation or completed batch was removed from
+either analysis.
 
 ![Figure 1. Primary Ubuntu TLS handshake latency.](figures/figure-1-latency.svg)
 
 ### 4.3 Communication and resource descriptors
 
-Table 3 gives the secondary descriptors measured at the defined handshake
+Table 4 gives the secondary descriptors measured at the defined handshake
 boundary. Median TCP-connect time was 0.045 ms for every case. S2 transmitted
 and received more median handshake payload bytes than S0 while retaining eight
 median TCP segments. S3 and S4 had higher median payload-byte and segment
 counts. CPU-time and RSS fields are reported as per-process descriptors rather
 than system-wide resource estimates.
 
-| Case | Handshake bytes, median | TCP segments, median | Client CPU, median (ms) | Server CPU, median (ms) | Peak RSS per process (KiB) |
+| Case | TCP payload bytes, median | TCP segments, median | Client CPU, median (ms) | Server CPU, median (ms) | Peak RSS per process (KiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | S0 | 967 | 8 | 0.696 | 0.409 | 21,916 |
 | S2 | 3,231 | 8 | 0.655 | 0.475 | 21,916 |
 | S3 | 11,595 | 12 | 0.910 | 0.996 | 21,916 |
 | S4 | 11,531 | 12 | 0.819 | 0.891 | 21,916 |
 
-**Table 3.** Primary Ubuntu communication and resource descriptors.
+**Table 4.** Primary Ubuntu communication and resource descriptors.
 
 ![Figure 2. Primary Ubuntu handshake communication descriptors.](figures/figure-2-communication.svg)
 
@@ -420,20 +440,20 @@ failures were recorded as `NO_COMMON_GROUP` before certificate verification.
 | D | 3/3 | 3/3 | 3/3 | 3/3 |
 | Q | 0/3 | 0/3 | 3/3 | 3/3 |
 
-**Table 4.** Successful attempts per ordered client/server migration-profile
+**Table 5.** Successful attempts per ordered client/server migration-profile
 pair. Each cell contains three retained fresh attempts.
 
 In this local implementation, D completed with every evaluated profile,
 retaining the ECDSA path with L and H and the ML-DSA-65/MLKEM768 path with Q.
 Supplementary Figure S2 provides an optional graphical rendering of the same
-matrix; it adds no outcome beyond Table 4.
+matrix; it adds no outcome beyond Table 5.
 
 ### 4.5 Windows direction-validation follow-up
 
 The separate Windows campaign completed its five planned batches and retained
 600 measured handshakes, again 150 observations per case. All 800 recorded
 rows, including 200 warm-ups, passed process-return, TLS, cipher, group,
-authentication, certificate-chain, hostname, and affinity validation. Table 5
+authentication, certificate-chain, hostname, and affinity validation. Table 6
 reports within-Windows results only. Each non-classical configuration had a
 positive median contrast relative to S0 in each of the five Windows batches.
 
@@ -444,7 +464,7 @@ positive median contrast relative to S0 in each of the five Windows batches.
 | S3 | 150 | 2.088 | [1.955, 2.227] | +0.649 | [+0.507, +0.788] |
 | S4 | 150 | 1.912 | [1.819, 2.055] | +0.473 | [+0.369, +0.631] |
 
-**Table 5.** Within-Windows latency results. These timings are not pooled with
+**Table 6.** Within-Windows latency results. These timings are not pooled with
 the Ubuntu observations.
 
 The three contrasts were also positive in all five Ubuntu batches. Thus, the
@@ -460,24 +480,25 @@ analyzed 3,000 measured fresh handshakes, or 150 observations per case and
 condition. All 4,000 handshakes succeeded, and the OpenSSL, TLS, credential,
 environment, affinity, and qdisc guards passed before and after every batch.
 
-Table 6 reports condition-specific medians and median contrasts relative to
+Table 7 reports condition-specific medians and median contrasts relative to
 S0. Every S2, S3, and S4 contrast was positive in each of the five
 condition-specific batches. At 10, 50, and 100 ms added RTT, the S2 contrast
 remained below 0.2 ms, whereas the S3 and S4 contrasts were close to the stated
 added RTT.
 
-| Added RTT | S0 median (ms) | S2 median; contrast (ms) | S3 median; contrast (ms) | S4 median; contrast (ms) |
+| Added RTT | S0 median (ms) | S2 median; contrast; 95% interval (ms) | S3 median; contrast; 95% interval (ms) | S4 median; contrast; 95% interval (ms) |
 | ---: | ---: | ---: | ---: | ---: |
-| 0 ms | 0.830 | 0.996; +0.166 | 1.446; +0.615 | 1.391; +0.560 |
-| 1 ms | 1.897 | 2.019; +0.123 | 2.812; +0.916 | 2.707; +0.811 |
-| 10 ms | 11.021 | 11.162; +0.141 | 21.116; +10.095 | 21.035; +10.014 |
-| 50 ms | 51.118 | 51.313; +0.195 | 101.260; +50.141 | 101.179; +50.061 |
-| 100 ms | 101.224 | 101.351; +0.127 | 201.305; +100.081 | 201.214; +99.990 |
+| 0 ms | 0.830 | 0.996; +0.166; [+0.140, +0.181] | 1.446; +0.615; [+0.530, +0.758] | 1.391; +0.560; [+0.478, +0.644] |
+| 1 ms | 1.897 | 2.019; +0.123; [+0.109, +0.140] | 2.812; +0.916; [+0.896, +0.937] | 2.707; +0.811; [+0.779, +0.843] |
+| 10 ms | 11.021 | 11.162; +0.141; [+0.107, +0.188] | 21.116; +10.095; [+10.048, +10.157] | 21.035; +10.014; [+9.954, +10.075] |
+| 50 ms | 51.118 | 51.313; +0.195; [+0.179, +0.208] | 101.260; +50.141; [+50.093, +50.172] | 101.179; +50.061; [+50.020, +50.091] |
+| 100 ms | 101.224 | 101.351; +0.127; [+0.086, +0.182] | 201.305; +100.081; [+100.005, +100.164] | 201.214; +99.990; [+99.922, +100.074] |
 
-**Table 6.** Condition-specific network-sensitivity results. Each cell
-summarizes 150 measured observations; conditions are analyzed separately.
+**Table 7.** Condition-specific network-sensitivity results. Each cell
+summarizes 150 measured observations; intervals are batch-aware 95%
+percentile-bootstrap intervals and conditions are analyzed separately.
 
-![Figure 3. Controlled network-sensitivity follow-up.](figures/figure-3-network-sensitivity.svg)
+![Figure 3. Difference in median handshake time from S0 at 0, 1, 10, 50, and 100 ms added RTT. The bars are batch-aware 95% intervals; the dashed reference marks a difference equal to the imposed RTT.](figures/figure-3-network-sensitivity.svg)
 
 Across the five conditions, median client-side handshake bytes remained near
 996 (S0), 3,260 (S2), 11,623 (S3), and 11,559 (S4). At 10--100 ms added RTT,
@@ -663,12 +684,11 @@ deployment-specific migration decisions.
 
 The analysis code, harnesses, versioned configurations, non-sensitive raw
 campaign CSVs, batch metadata, integrity records, generated figures, and
-manuscript source are maintained in the project repository:
+manuscript source are maintained in the public project repository:
 <https://github.com/LeDerouxe/Classical-to-Post-Quantum-Empirical-Study-of-Migration-Paths>.
-At the time of submission, the repository is public and contains the
-non-sensitive artifacts needed to reproduce the reported analyses. A release
-tag identifying the exact submission revision will be created before
-submission.
+The repository contains the non-sensitive artifacts needed to reproduce the
+reported analyses. A release tag identifying the exact submission revision will
+be created before submission.
 
 Private keys, locally generated certificates, machine-local build products,
 and other sensitive or machine-specific artifacts are intentionally excluded.

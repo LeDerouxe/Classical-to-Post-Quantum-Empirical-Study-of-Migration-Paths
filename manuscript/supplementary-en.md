@@ -1,5 +1,10 @@
 # Supplementary Material
 
+**From Classical to Post-Quantum: An Empirical Study of TLS Migration Paths,
+Performance Overhead, and Compatibility**
+
+Amirreza Rezaee; Peyman Neamatollahi
+
 ## S1 Scope and use
 
 This supplement provides reproducibility detail for *From Classical to
@@ -28,6 +33,8 @@ All cases forced TLS 1.3 and `TLS_AES_128_GCM_SHA256`, disabled session
 tickets and caches, and used fresh client and one-accept server processes.
 S4 is not described as an RFC 10024 hybrid group.
 
+**Table S1.** Evaluated configurations and their roles in the study.
+
 ## S3 Campaign inventory and inclusion rules
 
 | Evidence stream | Campaign or record | Measured observations | Inclusion rule | Analysis boundary |
@@ -41,6 +48,8 @@ Warm-ups were retained in raw artifacts but excluded from statistical
 inference: 200 in the primary Ubuntu campaign, 200 in the Windows campaign,
 and 1,000 in the network campaign. The campaign-level integrity reports and
 metadata record all raw-file SHA-256 values.
+
+**Table S2.** Campaign inventory, inclusion rules, and analytical boundaries.
 
 ## S4 Artifact map and reproduction entry points
 
@@ -59,6 +68,8 @@ the ignored `data/processed/` directory. They do not modify raw campaign data.
 Before reproducing a campaign, readers should consult the corresponding
 protocol, environment manifest, and integrity record rather than inferring
 runtime settings from a derived result alone.
+
+**Table S3.** Versioned artifact map and reproduction entry points.
 
 ## S5 Supplementary figures
 
