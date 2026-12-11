@@ -723,9 +723,10 @@ in this paper.
 
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
-During preparation of this work, the authors used OpenAI Codex for manuscript
-organization, language refinement, and research-code debugging. The authors
-reviewed the output and take full responsibility for the final content.
+During the preparation of this work, the authors used OpenAI Codex to support
+manuscript organization, language refinement, and preparation of the Python
+scripts. The authors reviewed and edited the output and take full responsibility
+for the final content.
 
 ## References
 

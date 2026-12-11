@@ -71,3 +71,12 @@ Thumbs.db
 *.lot
 *.out
 *.toc
+
+# Versioned documentation and author-approved submission artifacts only.
+# Credential material remains local even though its usage contract is public.
+!credentials/
+credentials/*
+!credentials/README.md
+!submission/jisa/final/
+!submission/jisa/final/*.docx
+submission/jisa/final/extracted-media/
