@@ -33,7 +33,9 @@ def primary_batch_view() -> None:
     width, height, left, right, top, bottom = 920, 435, 115, 60, 80, 75
     plot_width, plot_height = width - left - right, height - top - bottom
     maximum = 1.7
-    x = lambda index: left + index * plot_width / (len(CASES) - 1)
+    # Keep the five batch points and the median bar inside the plot area for
+    # the edge configurations as well as the interior configurations.
+    x = lambda index: left + 35 + index * (plot_width - 70) / (len(CASES) - 1)
     y = lambda value: top + plot_height - value / maximum * plot_height
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
@@ -52,11 +54,11 @@ def primary_batch_view() -> None:
         xx = x(index)
         lines += [f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{height-bottom}" class="grid"/>', f'<text x="{xx:.1f}" y="{height-bottom+27}" text-anchor="middle" class="label">{case}</text>']
         values = sorted(float(item["median_ms"]) for item in by_case[case])
-        offsets = (-18, -9, 0, 9, 18)
+        offsets = (-12, -6, 0, 6, 12)
         for value, offset in zip(values, offsets):
             lines.append(f'<circle cx="{xx+offset:.1f}" cy="{y(value):.1f}" r="4.5" fill="{COLORS[case]}"/>')
         median = sorted(values)[2]
-        lines.append(f'<line x1="{xx-27:.1f}" y1="{y(median):.1f}" x2="{xx+27:.1f}" y2="{y(median):.1f}" stroke="{COLORS[case]}" class="median"/>')
+        lines.append(f'<line x1="{xx-24:.1f}" y1="{y(median):.1f}" x2="{xx+24:.1f}" y2="{y(median):.1f}" stroke="{COLORS[case]}" class="median"/>')
     lines += [f'<line x1="{left}" y1="{height-bottom}" x2="{width-right}" y2="{height-bottom}" class="axis"/>', f'<text x="48" y="{top+plot_height/2:.1f}" transform="rotate(-90 48 {top+plot_height/2:.1f})" text-anchor="middle" class="label">Batch median SSL_connect duration (ms)</text>', '<text x="115" y="408" class="small">Short horizontal bar: median of the five batch medians. Full observation-level inference is reported in Figure 1.</text>', '</svg>']
     write(OUTPUT / "figure-s1-primary-batches.svg", lines)
 

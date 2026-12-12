@@ -54,7 +54,7 @@ def main() -> None:
         "smallest increase in median",
         "ML-DSA",
         "dual-capable profile",
-        "bounded to the pinned implementation",
+        "specific configuration changes",
     ):
         if fragment not in en_body:
             errors.append(f"English abstract misses required qualitative-result element: {fragment}")

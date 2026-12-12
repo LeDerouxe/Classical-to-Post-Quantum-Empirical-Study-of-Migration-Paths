@@ -4,7 +4,7 @@
 
 ## Checks
 
-- English abstract words: 216 (project guardrail: 250).
+- English abstract words: 217 (project guardrail: 250).
 - English keywords: 5; Persian keywords: 5.
 - Both abstracts contain no in-text citation keys; the English abstract reports results qualitatively rather than with detailed result values.
 - Both titles match the approved wording.
