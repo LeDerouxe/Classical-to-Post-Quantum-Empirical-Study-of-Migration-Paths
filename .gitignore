@@ -55,6 +55,15 @@ configs/local/
 ~$*.docx
 submission/jisa/qa-render/
 
+# Archived JISA submission materials are kept locally but are not published.
+submission/jisa/
+
+# Public Scientific Reports submission artifacts.
+!submission/scientific-reports/
+!submission/scientific-reports/*.pdf
+!submission/scientific-reports/*.zip
+submission/scientific-reports/*.docx
+
 # IDE and operating-system files
 .vscode/
 .idea/
