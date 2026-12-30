@@ -5,8 +5,8 @@ This directory contains the public-facing files prepared for submission to
 
 - `TLS_SR_Manuscript.pdf` — main manuscript;
 - `TLS_SR_Supplementary_Information.pdf` — supplementary information; and
-- `TLS_SR_Supplementary_Code_1.zip` — offline code and input records for the
-  secondary analyses.
+- `TLS_SR_Supplementary_Data_1.zip` — input records and offline analysis code
+  for the secondary analyses.
 
 The editable Word files remain local and are intentionally excluded from the
 repository. Private keys, locally issued certificates and other credentials
